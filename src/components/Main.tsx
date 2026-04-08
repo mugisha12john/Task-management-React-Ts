@@ -8,7 +8,7 @@ const ACTIONS = {
   CHECK_TODO: "check",
 };
 
-function reducer(state, action) {
+function reducer(state: Todo[], action) {
   switch (action.type) {
     case ACTIONS.ADD_TODO:
       return [...state, addTodo(action.payload.name)];
@@ -46,10 +46,12 @@ export default function Main() {
         </form>
       </main>
       <section className="flex justify-center flex-col items-center">
-        <List />
-        {todo?.map(item=>{
-            return <List/>
-        })}
+        {todo &&
+          todo?.map((item) => {
+            return (
+              <List key={item.id}  name={item.name} completed={item.completed} />
+            );
+          })}
       </section>
     </div>
   );
