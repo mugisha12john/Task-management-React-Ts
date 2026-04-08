@@ -1,6 +1,6 @@
 import { Trash2 } from "lucide-react";
-import type { Todo } from "../interface";
-export default function List(props: Todo) {
+import type { ListTodo } from "../interface";
+export default function List(props: ListTodo) {
   return (
     <div>
       <section className="mt-4 flex gap-10">
