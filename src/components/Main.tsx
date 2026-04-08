@@ -1,8 +1,10 @@
+import List from "./List";
+
 export default function Main() {
   return (
     <div>
       <main className="flex justify-center items-center mt-10">
-        <form className="shadow-xl/30 w-1/3 border rounded-2xl flex justify-center items-center">
+        <form className="shadow-xl/30 w-1/3 border rounded-full  flex justify-center items-center">
           <input
             type="text"
             placeholder="Add todo..."
@@ -13,6 +15,9 @@ export default function Main() {
           </button>
         </form>
       </main>
+      <section className="flex justify-center flex-col items-center">
+        <List />
+      </section>
     </div>
   );
 }
