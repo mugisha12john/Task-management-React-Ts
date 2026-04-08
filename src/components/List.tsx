@@ -6,9 +6,15 @@ export default function List(props: ListTodo) {
       <section className="mt-4 flex gap-10">
         <div className="flex gap-3">
           <input type="checkbox" />
-          <p className="text-xl w-96  wrap-break-word font-mono">
-            {props.name}
-          </p>
+          {props.completed ? (
+            <p className="text-xl w-96 line-through text-gray-400 wrap-break-word font-mono">
+              {props.name}
+            </p>
+          ) : (
+            <p className="text-xl w-96  wrap-break-word font-mono">
+              {props.name}
+            </p>
+          )}
         </div>
         <button className="cursor-pointer">
           <Trash2 color="#fe2a2a" />

@@ -16,7 +16,7 @@ function reducer(state: Todo[], action) {
 }
 
 function addTodo(name: string) {
-  return { id: Date.now(), name, completed: false };
+  return { id: Date.now(), name, completed: true };
 }
 export default function Main() {
   const [todo, dispatch] = useReducer(reducer, [] as Todo[]);
@@ -49,7 +49,7 @@ export default function Main() {
         {todo &&
           todo?.map((item) => {
             return (
-              <List key={item.id}  name={item.name} completed={item.completed} />
+              <List key={item.id} name={item.name} completed={item.completed} />
             );
           })}
       </section>
