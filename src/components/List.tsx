@@ -8,7 +8,8 @@ export default function List(props) {
         <div className="flex gap-3">
           <input
             type="checkbox"
-            onClick={() =>
+            checked={props.completed}
+            onChange={() =>
               props.dispatch({
                 type: ACTIONS.CHECK_TODO,
                 payload: { id: props.id },
@@ -28,7 +29,7 @@ export default function List(props) {
         <button
           onClick={() =>
             props.dispatch({
-              type: ACTIONS.DELETE_TOOD,
+              type: ACTIONS.DELETE_TODO,
               payload: { id: props.id },
             })
           }

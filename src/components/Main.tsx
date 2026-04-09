@@ -4,7 +4,7 @@ import type { Todo } from "../interface";
 
 export const ACTIONS = {
   ADD_TODO: "add",
-  DELETE_TOOD: "delete",
+  DELETE_TODO: "delete",
   CHECK_TODO: "check",
 } as const;
 
@@ -15,11 +15,12 @@ function reducer(state: Todo[], action) {
     case ACTIONS.CHECK_TODO:
       return state.map((data) => {
         if (data.id === action.payload.id) {
-          return { ...state, completed: !data.completed };
+          return { id: data.id, name: data.name , completed: !data.completed };
+        } else {
+          return data;
         }
-        return data;
       });
-    case ACTIONS.DELETE_TOOD:
+    case ACTIONS.DELETE_TODO:
       return state.filter((data) => data.id !== action.payload.id);
     default:
       return state;
@@ -32,7 +33,7 @@ function addTodo(name: string) {
 export default function Main() {
   const [todo, dispatch] = useReducer(reducer, [] as Todo[]);
   const [inputTodo, setInputTodo] = useState<string>();
-  function handleSubmit(e: React<HTMLInputElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const inputValue = inputTodo ?? "".trim();
     if (!inputValue) return alert("Please Enter your task details");
@@ -67,10 +68,10 @@ export default function Main() {
       </main>
       <section className="flex justify-center flex-col items-center">
         {todo &&
-          todo.map((item) => {
+          todo.map((item, i) => {
             return (
               <List
-                key={item.id}
+                key={i}
                 id={item.id}
                 dispatch={dispatch}
                 name={item.name}
