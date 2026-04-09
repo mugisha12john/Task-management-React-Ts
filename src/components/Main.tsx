@@ -34,7 +34,8 @@ export default function Main() {
   const [inputTodo, setInputTodo] = useState<string>();
   function handleSubmit(e: React<HTMLInputElement>) {
     e.preventDefault();
-    if (!inputTodo.trim) return;
+    const inputValue = inputTodo ?? "".trim();
+    if (!inputValue) return;
     dispatch({
       type: ACTIONS.ADD_TODO,
       payload: { name: inputTodo },
@@ -46,7 +47,7 @@ export default function Main() {
     <div>
       <main className="flex justify-center items-center mt-10">
         <form
-          className="shadow-xl/30 w-1/3 border rounded-full  flex justify-center items-center"
+          className="shadow-xl/30 w-1/3 border rounded-full   flex justify-center items-center"
           onSubmit={handleSubmit}
         >
           <input
