@@ -1,14 +1,8 @@
 import List from "./List";
 import React, { useReducer, useState } from "react";
-import type { Todo } from "../interface";
-
-export const ACTIONS = {
-  ADD_TODO: "add",
-  DELETE_TODO: "delete",
-  CHECK_TODO: "check",
-} as const;
-
-function reducer(state: Todo[], action) {
+import type { Todo, Action } from "../interface";
+import { ACTIONS } from "../interface";
+function reducer(state: Todo[], action: Action): Todo[] {
   switch (action.type) {
     case ACTIONS.ADD_TODO:
       return [...state, addTodo(action.payload.name)];
@@ -39,11 +33,10 @@ export default function Main() {
     if (!inputValue) return alert("Please Enter your task details");
     dispatch({
       type: ACTIONS.ADD_TODO,
-      payload: { name: inputTodo },
+      payload: { name: inputTodo ?? "" },
     });
     setInputTodo("");
   }
-  console.log(todo);
   return (
     <div>
       <main className="flex justify-center items-center mt-10">
@@ -73,10 +66,10 @@ export default function Main() {
               <List
                 key={i}
                 id={item.id}
-                dispatch={dispatch}
                 name={item.name}
                 completed={item.completed}
-              />
+                dispatch={dispatch}
+                />
             );
           })}
       </section>

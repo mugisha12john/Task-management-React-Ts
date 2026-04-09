@@ -1,6 +1,6 @@
 import { Trash2 } from "lucide-react";
-import { ACTIONS } from "./Main";
-import type { ListTodo } from "../interface";
+import { ACTIONS } from "../interface";
+
 export default function List(props) {
   return (
     <div>
@@ -17,11 +17,11 @@ export default function List(props) {
             }
           />
           {props.completed ? (
-            <p className="text-xl w-96 line-through text-gray-400 wrap-break-word font-mono">
+            <p className="text-xl w-96 line-through text-gray-400  wrap-break-word font-mono">
               {props.name}
             </p>
           ) : (
-            <p className="text-xl w-96  wrap-break-word font-mono">
+            <p className="text-xl w-96  wrap-break-word  font-mono">
               {props.name}
             </p>
           )}
