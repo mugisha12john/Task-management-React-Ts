@@ -26,7 +26,7 @@ function addTodo(name: string) {
 }
 export default function Main() {
   const [todo, dispatch] = useReducer(reducer, [] as Todo[]);
-  const [inputTodo, setInputTodo] = useState<string>();
+  const [inputTodo, setInputTodo] = useState<string>("");
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const inputValue = inputTodo ?? "".trim();
@@ -69,7 +69,7 @@ export default function Main() {
                 name={item.name}
                 completed={item.completed}
                 dispatch={dispatch}
-                />
+              />
             );
           })}
       </section>
