@@ -35,7 +35,7 @@ export default function Main() {
   function handleSubmit(e: React<HTMLInputElement>) {
     e.preventDefault();
     const inputValue = inputTodo ?? "".trim();
-    if (!inputValue) return;
+    if (!inputValue) return alert("Please Enter your task details");
     dispatch({
       type: ACTIONS.ADD_TODO,
       payload: { name: inputTodo },
