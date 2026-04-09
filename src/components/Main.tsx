@@ -15,7 +15,7 @@ function reducer(state: Todo[], action) {
     case ACTIONS.CHECK_TODO:
       return state.map((data) => {
         if (data.id === action.payload.id) {
-          return { id: data.id, name: data.name , completed: !data.completed };
+          return { id: data.id, name: data.name, completed: !data.completed };
         } else {
           return data;
         }
@@ -48,14 +48,14 @@ export default function Main() {
     <div>
       <main className="flex justify-center items-center mt-10">
         <form
-          className="shadow-xl/30 w-1/3 border rounded-full   flex justify-center items-center"
+          className="shadow-xl/20 w-1/3 border rounded-full   p-2  flex justify-center items-center"
           onSubmit={handleSubmit}
         >
           <input
             type="text"
             placeholder="Add todo..."
             onChange={(e) => setInputTodo(e.currentTarget.value)}
-            className="placeholder:text-black h-10 m-2 w-full outline-0"
+            className="placeholder:text-black h-10 m-2 w-full outline-0 "
             value={inputTodo}
           />
           <button
